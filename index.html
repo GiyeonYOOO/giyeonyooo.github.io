@@ -75,34 +75,35 @@ const corners=[project(x-w/2,0,z-d/2),project(x+w/2,0,z+d/2+1),project(x-w/2,4.4
 
 let playerDir='front',playerMoving=false,stepPhase=0;
 function avatar(x,z,isBot=false){if(isBot){disc(x,z,.48,'#34543d38');const bob=Math.sin(clock*5)*.055;ball(x,z,1.0+bob,.38,'#e9faf8');const p=project(x,1.0+bob,z);ctx.fillStyle='#507a8a';ctx.beginPath();ctx.roundRect(p[0]-S*.25,p[1]-S*.12,S*.5,S*.23,5);ctx.fill();ctx.fillStyle='#a3f3ed';for(let d of [-1,1]){ctx.beginPath();ctx.arc(p[0]+d*S*.10,p[1],S*.04,0,7);ctx.fill()}return}
-rabbitPlayer(x,z)}
-function rabbitPlayer(x,z){
-const u=room?S*.80:Math.max(10,S*.98),step=playerMoving?Math.sin(stepPhase):0,bob=playerMoving?Math.abs(step)*.085:Math.sin(clock*2.4)*.024;
-const p=project(x,0,z),fur='#f4e3ca',inner='#e9b0ad',mint='#8fb4a0',dark='#52796b',cream='#fff0d6',brown='#a77e58',side=playerDir==='left'||playerDir==='right',back=playerDir==='back';
-ellipse2(p[0],p[1]+u*.01,u*.64,u*.20,'rgba(72,57,41,.23)');
+hamsterPlayer(x,z)}
+function hamsterPlayer(x,z){
+const u=room?S*.88:Math.max(12,S*1.12),step=playerMoving?Math.sin(stepPhase):0,bob=playerMoving?Math.abs(step)*.075:Math.sin(clock*2.4)*.024;
+const p=project(x,0,z),fur='#d6aa7b',inner='#e5aba0',mint='#8fb4a0',dark='#52796b',cream='#fff0d6',brown='#a77e58',side=playerDir==='left'||playerDir==='right',back=playerDir==='back';
+ellipse2(p[0],p[1]+u*.01,u*.67,u*.20,'rgba(72,57,41,.23)');
 ctx.save();ctx.translate(p[0],p[1]-bob*u);ctx.scale(u,u);if(playerDir==='left')ctx.scale(-1,1);
 const E=ellipse2;
 function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function line(x1,y1,x2,y2,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
-function soft(x,y,rx,ry,col){const g=ctx.createRadialGradient(x-rx*.24,y-ry*.35,0,x,y,Math.max(rx,ry));g.addColorStop(0,shadeColor(col,1.12));g.addColorStop(1,shadeColor(col,.86));E(x,y,rx,ry,g)}
-// Short alternating steps; shoes are kept above the ground anchor.
-for(let q of [-1,1]){let lift=Math.max(0,step*q)*.13,xx=side?q*.12+step*q*.10:q*.23;E(xx,-.15-lift,.15,.20,fur);E(xx+(side?.055:0),-.075-lift,.21,.105,dark);E(xx+(side?.065:0),-.045-lift,.20,.037,cream)}
-if(side||back)soft(side?-.45:0,-.55,.22,.22,fur);
-soft(0,-.65,.43,.47,mint);
-for(let q of [-1,1]){const sway=step*q*.10;E(q*.43,-.65+sway,.13,.27,mint,q*.22);E(q*.46,-.43+sway,.12,.13,fur)}
-if(back){rounded(-.34,-.94,.68,.53,.15,brown);rounded(-.29,-.90,.58,.25,.10,'#c8a17a');E(0,-.65,.045,.045,'#e9d19c');E(0,-.40,.16,.12,cream)}
-else{rounded(-.34,-.78,.68,.42,.11,cream);for(let q of [-1,1]){line(q*.22,-1.04,q*.22,-.76,cream,.115);E(q*.22,-.77,.043,.043,brown)}rounded(-.15,-.65,.30,.17,.045,'#e1cba9');line(-.38,-1.0,.37,-.49,brown,.065);rounded(.24,-.61,.29,.26,.07,brown);rounded(.25,-.60,.27,.11,.04,'#c5a079');E(.385,-.52,.027,.027,'#f6dfad')}
-const headX=side?.09:0,headY=-1.39,earSway=step*.045;
-for(let q of [-1,1]){let ex=headX+q*(side?.18:.29),ey=-2.02+(side&&q===-1?.08:0);soft(ex,ey,.17,.44,fur);if(!back)E(ex+.012,ey+.012,.091,.33,inner,q*.10+earSway)}
-soft(headX,headY,side?.59:.66,.58,fur);
+function soft(x,y,rx,ry,col){const g=ctx.createRadialGradient(x-rx*.24,y-ry*.35,0,x,y,Math.max(rx,ry));g.addColorStop(0,shadeColor(col,1.15));g.addColorStop(1,shadeColor(col,.88));E(x,y,rx,ry,g)}
+for(let q of [-1,1]){let lift=Math.max(0,step*q)*.10,xx=side?q*.13+step*q*.11:q*.23;E(xx,-.15-lift,.17,.16,fur);E(xx+(side?.055:0),-.075-lift,.20,.105,dark);E(xx+(side?.065:0),-.045-lift,.19,.037,cream)}
+if(side||back)soft(side?-.51:0,-.36,.105,.095,fur);
+soft(0,-.58,.51,.43,mint);
+for(let q of [-1,1]){const sway=step*q*.07;E(q*.46,-.62+sway,.15,.23,mint,q*.22);E(q*.50,-.44+sway,.13,.12,fur)}
+if(back){rounded(-.35,-.90,.70,.49,.16,brown);rounded(-.30,-.86,.60,.23,.10,'#c8a17a');E(0,-.65,.046,.046,'#e9d19c');E(0,-.32,.10,.075,fur)}
+else{rounded(-.39,-.72,.78,.37,.13,cream);for(let q of [-1,1]){line(q*.24,-.99,q*.24,-.70,cream,.115);E(q*.24,-.71,.045,.045,brown)}rounded(-.16,-.61,.32,.17,.055,'#e1cba9');line(-.39,-.94,.39,-.44,brown,.06);rounded(.26,-.57,.29,.25,.08,brown);rounded(.27,-.56,.27,.11,.04,'#c5a079');E(.405,-.49,.027,.027,'#f6dfad')}
+const headX=side?.09:0,headY=-1.27;
+for(let q of [-1,1]){let ex=headX+q*(side?.34:.51),ey=-1.78+(side&&q===-1?.09:0)+step*q*.015;soft(ex,ey,.245,.24,fur);if(!back)E(ex+.015,ey+.012,.135,.13,inner)}
+soft(headX,headY,side?.66:.76,.61,fur);
 if(!back){
 const blink=Math.sin(clock*1.23)>.996;
-const eyes=side?[headX+.31]:[-.255,.255];
-for(let xx of eyes){E(xx,headY-.025,.084,blink?.018:.112,'#513e34');if(!blink)E(xx-.022,headY-.064,.026,.030,'#fff8ea')}
-if(side){E(headX+.43,headY+.15,.13,.065,'#e7aaa0');E(headX+.53,headY+.08,.064,.043,'#b77e73');line(headX+.49,headY+.15,headX+.40,headY+.19,'#9d7060',.025)}
-else{for(let q of [-1,1])E(q*.41,headY+.16,.12,.066,'#e8aaa0');E(0,headY+.12,.065,.045,'#b77e73');ctx.strokeStyle='#8f6557';ctx.lineWidth=.027;ctx.beginPath();ctx.arc(0,headY+.19,.095,.12,Math.PI-.12);ctx.stroke()}
-}else{E(headX,headY+.29,.24,.10,'#e9d2b8')}
-if(!back){const ax=side?headX-.34:-.43,ay=-1.76;for(let k=0;k<5;k++){let a=k*Math.PI*2/5;E(ax+Math.cos(a)*.065,ay+Math.sin(a)*.065,.048,.048,cream)}E(ax,ay,.043,.043,'#dfb66a')}
+// Cream muzzle and rounded cheek pouches distinguish the hamster from a bear.
+if(side){soft(headX+.23,headY+.23,.43,.32,cream)}
+else{soft(-.34,headY+.23,.40,.29,cream);soft(.34,headY+.23,.40,.29,cream);E(0,headY+.29,.35,.23,cream)}
+for(let xx of (side?[headX+.30]:[-.28,.28])){E(xx,headY-.075,.095,blink?.018:.115,'#513e34');if(!blink)E(xx-.025,headY-.115,.028,.032,'#fff8ea')}
+if(side){E(headX+.43,headY+.14,.13,.065,'#e7aaa0');E(headX+.63,headY+.10,.067,.045,'#ae766b');line(headX+.57,headY+.18,headX+.47,headY+.20,'#956b57',.026)}
+else{for(let q of [-1,1])E(q*.49,headY+.17,.13,.07,'#e8aaa0');E(0,headY+.14,.067,.045,'#ae766b');ctx.strokeStyle='#956b57';ctx.lineWidth=.026;ctx.beginPath();ctx.arc(-.066,headY+.20,.067,.04,Math.PI-.04);ctx.stroke();ctx.beginPath();ctx.arc(.066,headY+.20,.067,.04,Math.PI-.04);ctx.stroke();for(let q of [-1,1])for(let k=0;k<2;k++)E(q*(.34+k*.08),headY+.27,.018,.018,'#c6a384')}
+}else{E(headX,headY+.29,.27,.13,'#cfa174')}
+if(!back){const ax=side?headX-.34:-.46,ay=-1.62;for(let k=0;k<5;k++){let a=k*Math.PI*2/5;E(ax+Math.cos(a)*.065,ay+Math.sin(a)*.065,.047,.047,cream)}E(ax,ay,.043,.043,'#dfb66a')}
 ctx.restore();
 }
 
